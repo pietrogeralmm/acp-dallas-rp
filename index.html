@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ACP - Academia de Polícia | Dallas RP</title>
+    <style>
+        /* =========================================================
+           PALETA OFICIAL ACP: PRETO PROFUNDO, BRANCO E DOURADO
+           CSS 100% embutido sem dependências externas quebradas
+        ========================================================== */
+        :root {
+            --bg-void: #070709;
+            --bg-elevated: #0f0f13;
+            --bg-surface: #15151b;
+            --bg-surface-hover: #1c1c24;
+            --border-subtle: rgba(248, 250, 252, 0.11);
+            --border-gold: rgba(212, 175, 55, 0.36);
+            --border-gold-strong: rgba(243, 210, 102, 0.72);
+            --text-white: #f8fafc;
+            --text-muted: #a1a1aa;
+            --text-dim: #71717a;
+            --gold: #d4af37;
+            --gold-bright: #f3d266;
+            --gold-soft: rgba(212, 175, 55, 0.14);
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.15);
+            --success: #22c55e;
+            --success-soft: rgba(34, 197, 94, 0.15);
+            --warning: #eab308;
+            --warning-soft: rgba(234, 179, 8, 0.15);
+            --info: #38bdf8;
+            --info-soft: rgba(56, 189, 248, 0.15);
+            --purple: #c084fc;
+            --purple-soft: rgba(192, 132, 252, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-pill: 999px;
+            --font-display: Georgia, "Times New Roman", serif;
+            --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-void);
+            color: var(--text-white);
+            font-family: var(--font-ui);
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1220px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #f3d266 0%, #d4af37 55%, #fff3bd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .text-gold {
+            color: var(--gold-bright);
+        }
+
+        /* =========================================================
+           BOTÕES & BADGES
+        ========================================================== */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, #f3d266 0%, #d4af37 100%);
+            color: #070709;
+            font-weight: 700;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            border: 1px solid rgba(255, 243, 189, 0.45);
+            transition: transform 0.14s ease, filter 0.14s ease;
+        }
+
+        .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .btn-ghost {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            border-radius: var(--radius-md);
+            background: rgba(248, 250, 252, 0.03);
+            border: 1px solid var(--border-gold);
+            color: var(--text-white);
+            font-weight: 600;
+            font-size: 12px;
+            letter-spacing: 0.03em;
+            transition: background 0.14s ease, border-color 0.14s ease;
+        }
+
+        .btn-ghost:hover {
+            background: var(--gold-soft);
+            border-color: var(--gold-bright);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 9px;
+            border-radius: var(--radius-pill);
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            border: 1px solid var(--border-gold);
+            background: var(--gold-soft);
+            color: var(--gold-bright);
+            white-space: nowrap;
+        }
+
+        .badge-success { background: var(--success-soft); border-color: rgba(34, 197, 94, 0.45); color: #86efac; }
+        .badge-danger  { background: var(--danger-soft);  border-color: rgba(239, 68, 68, 0.45); color: #fca5a5; }
+        .badge-warning { background: var(--warning-soft); border-color: rgba(234, 179, 8, 0.45);  color: #fde047; }
+        .badge-info    { background: var(--info-soft);    border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+        .badge-neutral { background: rgba(248, 250, 252, 0.06); border-color: var(--border-subtle); color: var(--text-muted); }
+
+        /* =========================================================
+           EMBLEMA ACP (IMAGEM + FALLBACK SVG NÍTIDO)
+        ========================================================== */
+        .acp-emblem-box {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .acp-emblem-box.sm { width: 40px; height: 40px; }
+        .acp-emblem-box.md { width: 64px; height: 64px; }
+        .acp-emblem-box.lg { width: 152px; height: 152px; }
+
+        .acp-emblem-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            display: block;
+        }
+
+        .acp-emblem-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* =========================================================
+           BARRA DE NAVEGAÇÃO EM LINHA ÚNICA
+        ========================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background: rgba(7, 7, 9, 0.95);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 64px;
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .brand-titles {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--gold-bright);
+        }
+
+        .brand-city {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .nav-single-line {
+            display: none;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: nowrap;
+        }
+
+        .nav-tab-btn {
+            position: relative;
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            white-space: nowrap;
+            transition: color 0.14s ease, background 0.14s ease;
+        }
+
+        .nav-tab-btn:hover {
+            color: var(--gold-bright);
+            background: rgba(248, 250, 252, 0.05);
+        }
+
+        .nav-tab-btn.active {
+            color: var(--gold-bright);
+            background: var(--gold-soft);
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+
+        .nav-pending-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 16px;
+            height: 16px;
+            padding: 0 4px;
+            margin-left: 4px;
+            border-radius: var(--radius-pill);
+            background: var(--gold-bright);
+            color: #070709;
+            font-size: 9px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        .auth-slot-desktop {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .session-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            border-radius: var(--radius-md);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+        }
+
+        .session-meta {
+            text-align: right;
+            line-height: 1.15;
+        }
+
+        .session-login {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .session-rank {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .btn-exit {
+            padding: 5px 9px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--danger-soft);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fca5a5;
+        }
+
+        .burger-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-gold);
+            background: var(--bg-elevated);
+            color: var(--gold-bright);
+        }
+
+        .mobile-drawer {
+            display: none;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-gold);
+            padding: 12px 16px 16px;
+        }
+
+        .mobile-drawer.open {
+            display: block;
+        }
+
+        .mobile-drawer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-drawer-nav .nav-tab-btn {
+            width: 100%;
+            text-align: left;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mobile-drawer-auth {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        /* =========================================================
+           SEÇÕES, CARDS & FORMULÁRIOS
+        ========================================================== */
+        .page-section {
+            padding: 36px 0 60px;
+            min-height: calc(100vh - 64px);
+        }
+
+        .hero-block {
+            padding: 36px 0 48px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, rgba(7, 7, 9, 0) 62%);
+        }
+
+        .hero-kicker {
+            display: block;
+            margin-top: 16px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+        }
+
+        .hero-h1 {
+            font-family: var(--font-display);
+            font-size: clamp(26px, 5.5vw, 48px);
+            font-weight: 700;
+            text-transform: uppercase;
+            line-height: 1.12;
+            margin: 8px 0 10px;
+        }
+
+        .hero-motto {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 14px;
+        }
+
+        .hero-p {
+            max-width: 640px;
+            margin: 0 auto 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .hero-cta-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 660px;
+            margin: 0 auto 28px;
+        }
+
+        .section-kicker {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--gold-bright);
+            margin-bottom: 6px;
+        }
+
+        .section-h2 {
+            font-family: var(--font-display);
+            font-size: clamp(22px, 4vw, 34px);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .section-sub {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .surface-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            transition: border-color 0.14s ease, background 0.14s ease, transform 0.14s ease;
+        }
+
+        .surface-card-hover:hover {
+            background: var(--bg-surface-hover);
+            border-color: var(--gold-bright);
+            transform: translateY(-2px);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--gold-bright);
+        }
+
+        .control {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-white);
+            font-size: 13px;
+            outline: none;
+        }
+
+        .control:focus {
+            border-color: var(--gold-bright);
+        }
+
+        textarea.control {
+            resize: vertical;
+            min-height: 105px;
+        }
+
+        /* =========================================================
+           CURSOS, CARREIRA & HIERARQUIA
+        ========================================================== */
+        .courses-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .filter-pill {
+            padding: 7px 12px;
+            border-radius: var(--radius-md);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            color: var(--text-muted);
+        }
+
+        .filter-pill.active {
+            background: linear-gradient(135deg, #f3d266 0%, #d4af37 100%);
+            color: #070709;
+            border-color: var(--gold-bright);
+        }
+
+        .course-item-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: left;
+            height: 100%;
+            gap: 12px;
+        }
+
+        .course-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .course-name {
+            font-family: var(--font-display);
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 4px;
+        }
+
+        .course-snippet {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .course-footer-link {
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .career-step {
+            border-left: 3px solid var(--gold);
+        }
+
+        .career-step-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .career-step-title {
+            font-family: var(--font-display);
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-bright);
+        }
+
+        .career-req-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .career-req-list li::before {
+            content: "• ";
+            color: var(--gold-bright);
+            font-weight: 700;
+        }
+
+        .sim-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin: 12px 0;
+        }
+
+        .sim-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 11px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .sim-row input {
+            accent-color: var(--gold-bright);
+            width: 15px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .sim-verdict {
+            padding: 12px;
+            border-radius: var(--radius-md);
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .sim-verdict.ready {
+            background: var(--success-soft);
+            border-color: rgba(34, 197, 94, 0.45);
+            color: #86efac;
+        }
+
+        .sim-verdict.pending {
+            background: var(--warning-soft);
+            border-color: rgba(234, 179, 8, 0.45);
+            color: #fde047;
+        }
+
+        .hierarchy-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .hierarchy-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .login-tag {
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            border: 1px solid var(--border-gold);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-white);
+        }
+
+        /* =========================================================
+           TICKETS & CHAT IA
+        ========================================================== */
+        .tickets-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .ticket-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .ticket-mode-btn {
+            padding: 7px 10px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-muted);
+        }
+
+        .ticket-mode-btn.active {
+            background: var(--gold-soft);
+            border-color: var(--gold-bright);
+            color: var(--gold-bright);
+        }
+
+        .ticket-card-btn {
+            width: 100%;
+            text-align: left;
+            padding: 11px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 8px;
+            transition: border-color 0.14s ease;
+        }
+
+        .ticket-card-btn.selected {
+            border-color: var(--gold-bright);
+            background: var(--bg-surface-hover);
+        }
+
+        .ticket-card-btn.closed-item {
+            opacity: 0.65;
+            border-style: dashed;
+        }
+
+        .chat-panel {
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+            max-height: 72vh;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .chat-top {
+            padding: 14px 16px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .chat-log {
+            flex: 1;
+            overflow-y: auto;
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: var(--bg-void);
+        }
+
+        .bubble-line {
+            display: flex;
+        }
+
+        .bubble-line.mine {
+            justify-content: flex-end;
+        }
+
+        .bubble {
+            max-width: 85%;
+            padding: 10px 13px;
+            border-radius: 13px;
+            font-size: 13px;
+            white-space: pre-wrap;
+        }
+
+        .bubble.ai {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold);
+            color: var(--text-white);
+            border-top-left-radius: 4px;
+        }
+
+        .bubble.human {
+            background: var(--success-soft);
+            border: 1px solid rgba(34, 197, 94, 0.45);
+            color: #dcfce7;
+            border-top-left-radius: 4px;
+        }
+
+        .bubble.mine {
+            background: linear-gradient(135deg, #f3d266 0%, #d4af37 100%);
+            color: #070709;
+            font-weight: 600;
+            border-top-right-radius: 4px;
+        }
+
+        .bubble-author {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 3px;
+            color: var(--gold-bright);
+        }
+
+        .bubble.human .bubble-author {
+            color: #86efac;
+        }
+
+        .chat-bottom {
+            padding: 12px;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .chat-form-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .ticket-closed-notice {
+            padding: 10px 12px;
+            border-radius: var(--radius-md);
+            background: var(--danger-soft);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #fca5a5;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* =========================================================
+           GERENCIAR
+        ========================================================== */
+        .manage-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .table-scroll {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 620px;
+            font-size: 12px;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--gold-bright);
+        }
+
+        .row-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            justify-content: flex-end;
+        }
+
+        .mini-btn {
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .mini-green  { background: var(--success-soft); color: #86efac; border-color: rgba(34, 197, 94, 0.35); }
+        .mini-yellow { background: var(--warning-soft); color: #fde047; border-color: rgba(234, 179, 8, 0.35); }
+        .mini-purple { background: var(--purple-soft);  color: #e9d5ff; border-color: rgba(192, 132, 252, 0.35); }
+        .mini-gray   { background: rgba(248, 250, 252, 0.08); color: #e4e4e7; border-color: var(--border-subtle); }
+        .mini-red    { background: var(--danger-soft);  color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
+
+        .list-card-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 11px 12px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            border: 1px solid var(--border-subtle);
+            margin-bottom: 8px;
+        }
+
+        /* =========================================================
+           MODAIS & TOASTS
+        ========================================================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 220;
+            background: rgba(0, 0, 0, 0.82);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 470px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-gold-strong);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .modal-head {
+            padding: 14px 18px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-body {
+            padding: 18px;
+            max-height: 75vh;
+            overflow-y: auto;
+        }
+
+        .modal-foot {
+            padding: 12px 18px;
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            padding: 4px;
+            border-radius: var(--radius-md);
+            background: var(--bg-void);
+            margin-bottom: 14px;
+        }
+
+        .mode-switch button {
+            padding: 8px;
+            border-radius: var(--radius-sm);
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .mode-switch button.active {
+            background: linear-gradient(135deg, #f3d266 0%, #d4af37 100%);
+            color: #070709;
+        }
+
+        .toast-stack {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-width: calc(100vw - 32px);
+            pointer-events: none;
+        }
+
+        .toast-item {
+            pointer-events: auto;
+            padding: 11px 15px;
+            border-radius: var(--radius-md);
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-gold);
+            color: var(--gold-bright);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .toast-item.ok  { border-color: rgba(34, 197, 94, 0.5); color: #86efac; }
+        .toast-item.err { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+
+        .site-footer {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border-subtle);
+            padding: 20px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        @media (min-width: 640px) {
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 980px) {
+            .nav-single-line { display: flex; }
+            .auth-slot-desktop { display: flex; }
+            .burger-btn { display: none; }
+            .mobile-drawer { display: none !important; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr); }
+            .courses-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+            .career-grid { grid-template-columns: 1.25fr 0.75fr; align-items: start; }
+            .tickets-grid { grid-template-columns: 320px 1fr; align-items: start; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================
+         BARRA DE NAVEGAÇÃO EM LINHA ÚNICA
+    ====================================================== -->
+    <header class="topbar">
+        <div class="container topbar-inner">
+            <a href="#inicio" class="brand-link" onclick="navigate('inicio'); return false;">
+                <span class="acp-emblem-box sm" data-emblem></span>
+                <span class="brand-titles">
+                    <span class="brand-name">ACP</span>
+                    <span class="brand-city">Dallas RP</span>
+                </span>
+            </a>
+
+            <nav class="nav-single-line" id="desktop-nav" aria-label="Navegação principal"></nav>
+
+            <div class="auth-slot-desktop" id="desktop-auth"></div>
+
+            <button class="burger-btn" id="burger-btn" type="button" aria-label="Menu">
+                <svg id="burger-open-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <svg id="burger-close-icon" class="hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="mobile-drawer" id="mobile-drawer">
+            <div class="mobile-drawer-nav" id="mobile-nav"></div>
+            <div class="mobile-drawer-auth" id="mobile-auth"></div>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         SEÇÕES DO SITE
+    ====================================================== -->
+    <main>
+        <!-- INÍCIO -->
+        <section id="section-inicio" class="page-section">
+            <div class="container hero-block">
+                <div style="display:flex; justify-content:center;">
+                    <span class="acp-emblem-box lg" data-emblem></span>
+                </div>
+                <span class="hero-kicker">Polícia Militar • Dallas RP</span>
+                <h1 class="hero-h1">Academia de <span class="gold-gradient">Polícia</span></h1>
+                <div class="hero-motto">Disciplina • Preparo • Excelência</div>
+                <p class="hero-p">
+                    Centro oficial de instrução, cursos operacionais, plano de carreira, cadeia hierárquica e suporte da ACP na cidade de Dallas RP.
+                </p>
+                <div class="hero-cta-row" id="hero-cta"></div>
+
+                <div class="grid-3" style="margin-top: 36px; text-align: left;">
+                    <div class="surface-card">
+                        <span class="badge" style="margin-bottom: 8px;">Disciplina</span>
+                        <div class="course-name">Conduta &amp; Hierarquia</div>
+                        <p class="section-sub">Postura exemplar, obediência à cadeia de comando e responsabilidade em serviço.</p>
+                    </div>
+                    <div class="surface-card">
+                        <span class="badge" style="margin-bottom: 8px;">Preparo</span>
+                        <div class="course-name">Formação &amp; Slides</div>
+                        <p class="section-sub">Grade completa com 23 cursos da ACP, ementas detalhadas e suporte a slides de aplicação.</p>
+                    </div>
+                    <div class="surface-card">
+                        <span class="badge" style="margin-bottom: 8px;">Excelência</span>
+                        <div class="course-name">Carreira &amp; Mérito</div>
+                        <p class="section-sub">Evolução clara de Recruta aos postos superiores com base em cursos, tempo e conduta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CURSOS -->
+        <section id="section-cursos" class="page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Doutrina &amp; Instrução</span>
+                    <h2 class="section-h2">Cursos da <span class="gold-gradient">ACP</span></h2>
+                    <p class="section-sub">Selecione qualquer curso para conferir a ementa e abrir o slide de aplicação quando disponível.</p>
+                </div>
+
+                <div class="courses-bar">
+                    <div class="filter-pills" id="course-filter-pills">
+                        <button class="filter-pill active" data-cat="todos" type="button">Todos</button>
+                        <button class="filter-pill" data-cat="base" type="button">Formação Base</button>
+                        <button class="filter-pill" data-cat="tatico" type="button">Táticos</button>
+                        <button class="filter-pill" data-cat="acoes" type="button">Ações</button>
+                    </div>
+                    <div style="width:100%; max-width:290px;">
+                        <input id="course-search-input" class="control" type="search" placeholder="Buscar curso...">
+                    </div>
+                </div>
+
+                <div id="courses-grid" class="grid-3"></div>
+            </div>
+        </section>
+
+        <!-- RECRUTAMENTO -->
+        <section id="section-recrutamento" class="page-section hidden">
+            <div class="container" style="max-width: 880px;">
+                <div class="section-header">
+                    <span class="section-kicker">Banca Examinadora</span>
+                    <h2 class="section-h2">Guia de <span class="gold-gradient">Recrutamento</span></h2>
+                    <p class="section-sub">Perguntas oficiais, critérios de avaliação e instruções para aplicação de recrutamentos.</p>
+                </div>
+                <div id="recruitment-list" style="display:flex; flex-direction:column; gap:14px;"></div>
+            </div>
+        </section>
+
+        <!-- CARREIRA -->
+        <section id="section-carreira" class="page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Progressão Militar</span>
+                    <h2 class="section-h2">Plano de <span class="gold-gradient">Carreira</span></h2>
+                    <p class="section-sub">Requisitos de cursos, tempo de permanência, conduta e ausência de advertências por etapa.</p>
+                </div>
+
+                <div class="career-grid">
+                    <div id="career-steps-list" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+                    <div class="surface-card">
+                        <span class="badge" style="margin-bottom: 8px;">Simulador</span>
+                        <h3 class="course-name" style="margin-bottom: 10px;">Checklist de Promoção</h3>
+                        <div class="form-group">
+                            <label for="sim-target-select">Etapa desejada</label>
+                            <select id="sim-target-select" class="control"></select>
+                        </div>
+                        <div id="sim-checks-box" class="sim-list"></div>
+                        <div id="sim-verdict-box" class="sim-verdict pending"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIERARQUIA -->
+        <section id="section-hierarquia" class="page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <div style="display:flex; justify-content:center; margin-bottom:10px;">
+                        <span class="acp-emblem-box md" data-emblem></span>
+                    </div>
+                    <span class="section-kicker">Cadeia de Comando</span>
+                    <h2 class="section-h2">Hierarquia <span class="gold-gradient">ACP</span></h2>
+                    <p class="section-sub">Estrutura completa do topo até Recrutador exibindo apenas o nome de login de cada integrante.</p>
+                </div>
+                <div id="hierarchy-list" class="hierarchy-stack"></div>
+            </div>
+        </section>
+
+        <!-- TICKETS -->
+        <section id="section-tickets" class="page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Atendimento &amp; Triagem</span>
+                    <h2 class="section-h2">Central de <span class="gold-gradient">Tickets</span></h2>
+                    <p class="section-sub">Converse com a IA de triagem para registrar suas informações ou solicitar um atendente humano.</p>
+                </div>
+
+                <div class="tickets-grid">
+                    <div class="surface-card">
+                        <div class="form-group">
+                            <label for="new-ticket-subject">Assunto</label>
+                            <select id="new-ticket-subject" class="control">
+                                <option value="Dúvida sobre Curso">Dúvida sobre Curso</option>
+                                <option value="Solicitação de Promoção">Solicitação de Promoção</option>
+                                <option value="Suporte Geral">Suporte Geral</option>
+                                <option value="Recrutamento">Recrutamento</option>
+                            </select>
+                        </div>
+                        <button class="btn-gold" style="width:100%; margin-bottom:12px;" type="button" onclick="openTicket()">
+                            Novo Ticket
+                        </button>
+
+                        <div class="ticket-mode-tabs">
+                            <button id="mode-abertos" class="ticket-mode-btn active" type="button" onclick="setTicketMode('abertos')">Abertos</button>
+                            <button id="mode-fechados" class="ticket-mode-btn" type="button" onclick="setTicketMode('fechados')">Fechados</button>
+                        </div>
+
+                        <div id="tickets-sidebar-label" style="font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-dim); margin-bottom:8px;">
+                            Tickets Abertos
+                        </div>
+                        <div id="tickets-sidebar-list"></div>
+                    </div>
+
+                    <div class="surface-card chat-panel">
+                        <div class="chat-top">
+                            <div>
+                                <div id="active-ticket-title" style="font-weight:700; font-size:14px;">Nenhum ticket selecionado</div>
+                                <div id="active-ticket-meta" style="font-size:11px; color:var(--text-muted);">Abra um ticket para iniciar</div>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                <span id="active-ticket-badge" class="badge hidden"></span>
+                                <button id="close-ticket-btn" class="mini-btn mini-red hidden" type="button" onclick="closeTicketById(state.selectedTicketId)">
+                                    Fechar Ticket
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="chat-messages-area" class="chat-log"></div>
+
+                        <div class="chat-bottom">
+                            <form id="chat-send-form" class="chat-form-row">
+                                <input id="chat-message-input" class="control" type="text" placeholder="Escreva sua mensagem..." autocomplete="off">
+                                <button id="chat-send-submit" class="btn-gold" type="submit">Enviar</button>
+                            </form>
+                            <div id="ticket-is-closed-box" class="ticket-closed-notice hidden"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CRIAR CURSO -->
+        <section id="section-criar-curso" class="page-section hidden">
+            <div class="container" style="max-width: 700px;">
+                <div class="section-header">
+                    <span class="section-kicker">Gestão Acadêmica</span>
+                    <h2 class="section-h2">Criar <span class="gold-gradient">Curso / Guia</span></h2>
+                    <p class="section-sub">Publique novos cursos com link de slide ou guias oficiais de recrutamento.</p>
+                </div>
+
+                <form id="create-item-form" class="surface-card">
+                    <div class="form-group">
+                        <label for="item-kind">Tipo de Publicação</label>
+                        <select id="item-kind" class="control" onchange="syncCreateFormKind()">
+                            <option value="curso">Curso Operacional (com link de slide)</option>
+                            <option value="recrutamento">Guia de Recrutamento</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="item-title">Nome / Título</label>
+                        <input id="item-title" class="control" type="text" required placeholder="Ex: Curso de Soldado — Slide Oficial">
+                    </div>
+
+                    <div id="course-only-fields" class="grid-2">
+                        <div class="form-group">
+                            <label for="item-category">Categoria</label>
+                            <select id="item-category" class="control">
+                                <option value="base">Formação Base</option>
+                                <option value="tatico">Táticos</option>
+                                <option value="acoes">Ações</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-level">Aplicação / Nível</label>
+                            <input id="item-level" class="control" type="text" placeholder="Ex: Soldado / Cabo">
+                        </div>
+                    </div>
+
+                    <div id="slide-url-group" class="form-group">
+                        <label for="item-slide">Link do Slide (URL)</label>
+                        <input id="item-slide" class="control" type="url" placeholder="https://docs.google.com/presentation/...">
+                    </div>
+
+                    <div class="form-group">
+                        <label id="item-desc-label" for="item-desc">Ementa / Descrição</label>
+                        <textarea id="item-desc" class="control" required placeholder="Descreva os detalhes do curso ou as perguntas do recrutamento..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-gold" style="width:100%;">Publicar</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- GERENCIAR -->
+        <section id="section-gerenciar" class="page-section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-kicker">Administração ACP</span>
+                    <h2 class="section-h2">Gerenciar <span class="gold-gradient">Efetivo</span></h2>
+                    <p class="section-sub">Aprove cadastros pendentes, altere ou remova cargos, expulse membros e gerencie IPs banidos.</p>
+                </div>
+
+                <div class="manage-stack">
+                    <div class="surface-card">
+                        <h3 class="course-name" style="margin-bottom:10px;">Cadastros Pendentes (Recrutador)</h3>
+                        <div id="manage-pending-box"></div>
+                    </div>
+
+                    <div class="surface-card">
+                        <h3 class="course-name" style="margin-bottom:10px;">Membros Cadastrados</h3>
+                        <div class="table-scroll">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Login</th>
+                                        <th>Cargo / Patente</th>
+                                        <th>IP Simulado</th>
+                                        <th style="text-align:right;">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="manage-members-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="surface-card">
+                            <h3 class="course-name" style="margin-bottom:10px;">IPs Banidos</h3>
+                            <div id="manage-bans-box"></div>
+                        </div>
+                        <div class="surface-card">
+                            <h3 class="course-name" style="margin-bottom:10px;">Tickets para Atendente Humano</h3>
+                            <div id="manage-handoff-box"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <strong class="text-gold">ACP — Academia de Polícia</strong> • Polícia Militar de Dallas RP • Disciplina • Preparo • Excelência
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         MODAL: LOGIN / CADASTRO
+    ====================================================== -->
+    <div id="auth-modal" class="modal-overlay" onclick="if(event.target===this) closeAuthModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <strong style="font-family:var(--font-display); font-size:17px;" class="text-gold">Acesso ACP</strong>
+                <button type="button" onclick="closeAuthModal()" aria-label="Fechar modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div style="display:flex; justify-content:center; margin-bottom:12px;">
+                    <span class="acp-emblem-box md" data-emblem></span>
+                </div>
+
+                <div class="mode-switch">
+                    <button id="switch-login-btn" class="active" type="button" onclick="setAuthMode('login')">Login</button>
+                    <button id="switch-register-btn" type="button" onclick="setAuthMode('register')">Cadastro</button>
+                </div>
+
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-user">Login</label>
+                        <input id="login-user" class="control" type="text" required placeholder="Digite seu login">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-pass">Senha</label>
+                        <input id="login-pass" class="control" type="password" required placeholder="Digite sua senha">
+                    </div>
+                    <button type="submit" class="btn-gold" style="width:100%;">Entrar</button>
+                </form>
+
+                <form id="register-form" class="hidden">
+                    <div class="form-group">
+                        <label for="reg-user">Login</label>
+                        <input id="reg-user" class="control" type="text" required placeholder="Escolha um login">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-pass">Senha</label>
+                        <input id="reg-pass" class="control" type="password" required placeholder="Crie uma senha">
+                    </div>
+                    <div class="form-group">
+                        <label for="reg-kind">Perfil</label>
+                        <select id="reg-kind" class="control" onchange="syncRegisterNotice()">
+                            <option value="aluno">Aluno</option>
+                            <option value="staff">Staff / Instrutor (Entra como Recrutador pendente)</option>
+                        </select>
+                    </div>
+                    <div id="reg-staff-note" class="hidden" style="font-size:11px; color:#fde047; background:var(--warning-soft); border:1px solid rgba(234,179,8,0.4); padding:9px 11px; border-radius:var(--radius-sm); margin-bottom:12px;">
+                        Cadastros de Staff/Instrutor entram obrigatoriamente como <strong>Recrutador</strong> com status <strong>pendente</strong> até aprovação.
+                    </div>
+                    <button type="submit" class="btn-gold" style="width:100%;">Cadastrar</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL: DETALHES DO CURSO
+    ====================================================== -->
+    <div id="course-modal" class="modal-overlay" onclick="if(event.target===this) closeCourseModal()">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div>
+                    <span id="cmodal-badge" class="badge" style="margin-bottom:4px;"></span>
+                    <h3 id="cmodal-title" style="font-family:var(--font-display); font-size:18px;"></h3>
+                </div>
+                <button type="button" onclick="closeCourseModal()" aria-label="Fechar modal">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" style="display:flex; flex-direction:column; gap:12px;">
+                <span id="cmodal-level" class="badge badge-neutral" style="align-self:flex-start;"></span>
+                <p id="cmodal-desc" style="font-size:13px; color:var(--text-muted); white-space:pre-line;"></p>
+                <div id="cmodal-slide-wrap" class="hidden">
+                    <a id="cmodal-slide-link" href="#" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="width:100%;">
+                        <span>Abrir Slide do Curso</span>
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </a>
+                </div>
+                <div id="cmodal-no-slide" class="hidden" style="font-size:12px; color:var(--text-dim); font-style:italic;">
+                    Slide ainda não vinculado a este curso.
+                </div>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-ghost" onclick="closeCourseModal()">Fechar</button>
+                <button type="button" class="btn-gold" onclick="openTicketForSelectedCourse()">Abrir Ticket</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <script>
+        /* =========================================================
+           ESTADO REATIVO CENTRALIZADO & PERSISTÊNCIA LOCALSTORAGE
+        ========================================================== */
+        const DB_KEY = 'acp_dallas_rp_central_state_v1';
+        const GEMINI_API_KEY = '';
+        const GEMINI_MODEL = 'gemini-3-flash-preview';
+
+        const RANKS_ORDER = [
+            'Editor',
+            'Comando',
+            'Sub-Comando',
+            'Líder ACP',
+            'Instrutor Líder',
+            'Instrutor de Curso',
+            'Recrutador'
+        ];
+
+        const INITIAL_COURSES = [
+            { id: 'c1',  name: 'TAF', category: 'base', level: 'Formação Inicial', slideUrl: '', desc: 'Teste de Aptidão Física avaliando condicionamento, resistência, coordenação e disciplina.' },
+            { id: 'c2',  name: 'Curso Básico Prova', category: 'base', level: 'Avaliação Teórica', slideUrl: '', desc: 'Exame teórico sobre regulamentos, hierarquia, código penal e procedimentos básicos da PM em Dallas RP.' },
+            { id: 'c3',  name: 'Curso Abordagem', category: 'base', level: 'Procedimento Padrão', slideUrl: '', desc: 'Protocolos de abordagem a pé e veicular, verbalização, perímetro e segurança da guarnição.' },
+            { id: 'c4',  name: 'Curso de Prisão', category: 'base', level: 'Procedimento Padrão', slideUrl: '', desc: 'Condução, revista, leitura de direitos, registro de ocorrência e encaminhamento prisional.' },
+            { id: 'c5',  name: 'Curso Modulação Avançada', category: 'base', level: 'Comunicação', slideUrl: '', desc: 'Modulação objetiva em rede rádio, Código Q, alfabeto fonético e coordenação de QTH.' },
+            { id: 'c6',  name: 'Curso Tático', category: 'tatico', level: 'Operacional', slideUrl: '', desc: 'Movimentação tática, cobertura, progressão em ambientes e uso progressivo da força.' },
+            { id: 'c7',  name: 'Curso de Recrutador', category: 'tatico', level: 'Seleção ACP', slideUrl: '', desc: 'Capacitação para conduzir entrevistas, avaliar candidatos e aplicar o recrutamento da ACP.' },
+            { id: 'c8',  name: 'Curso de Pilotagem Avançada', category: 'tatico', level: 'SPEED / G.T.M', slideUrl: '', desc: 'Direção e pilotagem tática de alta precisão em acompanhamentos e patrulhamento especializado.' },
+            { id: 'c9',  name: 'Curso de Geolocalização', category: 'tatico', level: 'Navegação', slideUrl: '', desc: 'Leitura rápida do mapa, pontos de referência, rotas de cerco e antecipação operacional.' },
+            { id: 'c10', name: 'Curso de Comboio', category: 'tatico', level: 'Escolta', slideUrl: '', desc: 'Organização de comboios, batedores, formação de viaturas e segurança de deslocamento.' },
+            { id: 'c11', name: 'TAF 2', category: 'tatico', level: 'Aptidão Avançada', slideUrl: '', desc: 'Segundo nível do Teste de Aptidão Física exigido na progressão para Segundo Sargento PM.' },
+            { id: 'c12', name: 'Curso de Paraquedista', category: 'tatico', level: 'Inserção Aérea', slideUrl: '', desc: 'Doutrina de salto, navegação aérea e pouso tático em operações especiais.' },
+            { id: 'c13', name: 'Curso de Negociação', category: 'tatico', level: 'Crises', slideUrl: '', desc: 'Protocolos de negociação, controle de perímetro e preservação de reféns em situações críticas.' },
+            { id: 'c14', name: 'C.O.E.S.P', category: 'tatico', level: 'Operações Especiais', slideUrl: '', desc: 'Doutrina avançada de operações especiais para cenários de alto risco e pronta resposta.' },
+            { id: 'c15', name: 'Curso Banco Central', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Cerco, contenção, negociação e atuação tática na ocorrência do Banco Central.' },
+            { id: 'c16', name: 'Curso Nióbio', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Estratégia de posicionamento, controle de acessos e resposta na operação da Nióbio.' },
+            { id: 'c17', name: 'Curso Banco Paleto', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Deslocamento rápido, cobertura tática e contenção na ocorrência do Banco Paleto.' },
+            { id: 'c18', name: 'Curso Açougue', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Atuação em espaços confinados, controle de ângulos e coordenação na ação do Açougue.' },
+            { id: 'c19', name: 'Curso Galinheiro', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Fechamento de perímetro, varredura e ação coordenada no Galinheiro.' },
+            { id: 'c20', name: 'Curso Nióbio Avançado', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Cenário avançado na Nióbio com múltiplos pontos de pressão e comando tático.' },
+            { id: 'c21', name: 'Curso Fleeca', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Procedimentos de resposta, negociação e acompanhamento em agências Fleeca.' },
+            { id: 'c22', name: 'Curso Lojinha e Ammu', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Atendimento rápido, segurança de civis e contenção em ocorrências de Lojinha e Ammu.' },
+            { id: 'c23', name: 'Curso Comedy', category: 'acoes', level: 'Ocorrência', slideUrl: '', desc: 'Análise de área, bloqueio de rotas e execução tática na ocorrência do Comedy.' }
+        ];
+
+        const INITIAL_RECRUITMENT = [
+            {
+                id: 'rg-1',
+                title: 'Guia Oficial de Recrutamento — ACP Dallas RP',
+                desc: '1. Apresentação e conferência de requisitos básicos do candidato.\n2. Perguntas sobre postura, modulação no rádio, abordagem, uso proporcional da força e respeito à hierarquia.\n3. Cenário prático rápido para avaliar raciocínio e clareza.\n4. Registro da aprovação ou reprovação conforme critérios da ACP.'
+            }
+        ];
+
+        const CAREER_ROADMAP = [
+            {
+                from: 'Recruta',
+                to: 'Soldado',
+                reqs: [
+                    'Concluir o TAF',
+                    'Concluir o Curso Básico Prova',
+                    'Não possuir nenhuma advertência nos últimos 2 dias'
+                ]
+            },
+            {
+                from: 'Soldado',
+                to: 'Cabo PM',
+                reqs: [
+                    'Concluir o Curso de Prisão',
+                    'Concluir o Curso Abordagem',
+                    'Concluir o Curso Modulação Avançada',
+                    'Estar há 2 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 3 dias'
+                ]
+            },
+            {
+                from: 'Cabo PM',
+                to: 'Terceiro Sargento PM',
+                reqs: [
+                    'Concluir o Curso Tático',
+                    'Concluir o Curso de Recrutador',
+                    'Concluir o Curso de Pilotagem Avançada (SPEED ou G.T.M)',
+                    'Estar há 4 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 5 dias'
+                ]
+            },
+            {
+                from: 'Terceiro Sargento PM',
+                to: 'Segundo Sargento PM',
+                reqs: [
+                    'Concluir o TAF 2',
+                    'Concluir o Curso de Comboio',
+                    'Concluir o Curso de Geolocalização',
+                    'Estar há 6 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 7 dias'
+                ]
+            },
+            {
+                from: 'Segundo Sargento PM',
+                to: 'Primeiro Sargento PM',
+                reqs: [
+                    'Merecimento e conduta em serviço',
+                    'Estar há 8 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 7 dias'
+                ]
+            },
+            {
+                from: 'Primeiro Sargento PM',
+                to: 'Sub-Tenente PM',
+                reqs: [
+                    'Merecimento, conduta e trabalho',
+                    'Ser Sub-Comando de alguma subdivisão ou indicação do superior',
+                    'Estar há 10 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 7 dias'
+                ]
+            },
+            {
+                from: 'Sub-Tenente PM',
+                to: 'Primeiro Tenente PM',
+                reqs: [
+                    'Merecimento, conduta e trabalho',
+                    'Ser CMD ou SUB CMD de subdivisão ou indicação do superior',
+                    'Estar há 12 dias no cargo anterior',
+                    'Não possuir nenhuma advertência nos últimos 7 dias'
+                ]
+            },
+            {
+                from: 'Primeiro Tenente PM',
+                to: 'Acima de Primeiro Tenente PM',
+                reqs: [
+                    'Gestão, disponibilidade, merecimento, conduta e trabalho',
+                    'Estar há 15 dias no cargo anterior',
+                    'Ser Comando de subdivisão ou indicação do superior',
+                    'Não possuir nenhuma advertência nos últimos 7 dias'
+                ]
+            }
+        ];
+
+        const INITIAL_USERS = [
+            { username: 'Editor', password: '312019', kind: 'staff', rank: 'Editor', status: 'aprovado', ip: '189.10.20.1' },
+            { username: 'Skyline_CMD', password: '123', kind: 'staff', rank: 'Comando', status: 'aprovado', ip: '189.10.20.14' },
+            { username: 'Vega_SUB', password: '123', kind: 'staff', rank: 'Sub-Comando', status: 'aprovado', ip: '189.10.20.28' },
+            { username: 'Dantas_LIDER', password: '123', kind: 'staff', rank: 'Líder ACP', status: 'aprovado', ip: '189.10.20.42' },
+            { username: 'Moraes_IL', password: '123', kind: 'staff', rank: 'Instrutor Líder', status: 'aprovado', ip: '189.10.20.55' },
+            { username: 'Costa_IC', password: '123', kind: 'staff', rank: 'Instrutor de Curso', status: 'aprovado', ip: '189.10.20.69' },
+            { username: 'Nunes_REC', password: '123', kind: 'staff', rank: 'Recrutador', status: 'aprovado', ip: '189.10.20.83' },
+            { username: 'Candidato_Staff', password: '123', kind: 'staff', rank: 'Recrutador', status: 'pendente', ip: '177.65.12.99' }
+        ];
+
+        const INITIAL_TICKETS = [
+            {
+                id: 'TK-101',
+                author: 'Nunes_REC',
+                subject: 'Dúvida sobre Curso',
+                status: 'triagem_ia',
+                closedAt: null,
+                closedBy: null,
+                messages: [
+                    { sender: 'ai', text: 'Olá! Sou a IA de triagem da ACP. Informe seu Nome, ID, patente atual e o que você precisa.' }
+                ]
+            }
+        ];
+
+        function getPermissionsForUser(user) {
+            const none = {
+                createItem: false,
+                approve: false,
+                reject: false,
+                promote: false,
+                demote: false,
+                removeRole: false,
+                kick: false,
+                ban: false,
+                attendTicket: false,
+                openSlides: false,
+                viewCourses: true,
+                viewRecruitment: false,
+                openManage: false
+            };
+            if (!user || user.status !== 'aprovado') return none;
+
+            switch (user.rank) {
+                case 'Editor':
+                case 'Comando':
+                    return {
+                        createItem: true,
+                        approve: true,
+                        reject: true,
+                        promote: true,
+                        demote: true,
+                        removeRole: true,
+                        kick: true,
+                        ban: true,
+                        attendTicket: true,
+                        openSlides: true,
+                        viewCourses: true,
+                        viewRecruitment: true,
+                        openManage: true
+                    };
+                case 'Sub-Comando':
+                    return {
+                        createItem: false,
+                        approve: true,
+                        reject: true,
+                        promote: true,
+                        demote: true,
+                        removeRole: true,
+                        kick: true,
+                        ban: true,
+                        attendTicket: true,
+                        openSlides: true,
+                        viewCourses: true,
+                        viewRecruitment: true,
+                        openManage: true
+                    };
+                case 'Líder ACP':
+                    return {
+                        createItem: false,
+                        approve: true,
+                        reject: true,
+                        promote: true,
+                        demote: true,
+                        removeRole: true,
+                        kick: true,
+                        ban: false,
+                        attendTicket: true,
+                        openSlides: true,
+                        viewCourses: true,
+                        viewRecruitment: true,
+                        openManage: true
+                    };
+                case 'Instrutor Líder':
+                    return {
+                        createItem: false,
+                        approve: true,
+                        reject: true,
+                        promote: true,
+                        demote: true,
+                        removeRole: true,
+                        kick: false,
+                        ban: false,
+                        attendTicket: true,
+                        openSlides: true,
+                        viewCourses: true,
+                        viewRecruitment: true,
+                        openManage: true
+                    };
+                case 'Instrutor de Curso':
+                    return {
+                        ...none,
+                        attendTicket: true,
+                        openSlides: true,
+                        viewCourses: true
+                    };
+                case 'Recrutador':
+                    return {
+                        ...none,
+                        viewCourses: false,
+                        viewRecruitment: true
+                    };
+                default:
+                    return none;
+            }
+        }
+
+        function createDefaultState() {
+            return {
+                activeSection: 'inicio',
+                courseFilter: 'todos',
+                courseSearch: '',
+                ticketMode: 'abertos',
+                selectedTicketId: 'TK-101',
+                currentUser: null,
+                courses: INITIAL_COURSES.slice(),
+                recruitmentGuides: INITIAL_RECRUITMENT.slice(),
+                users: INITIAL_USERS.slice(),
+                bannedIps: [],
+                tickets: INITIAL_TICKETS.slice()
+            };
+        }
+
+        function loadPersistedState() {
+            const fallback = createDefaultState();
+            try {
+                const raw = localStorage.getItem(DB_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                const state = {
+                    activeSection: parsed.activeSection || 'inicio',
+                    courseFilter: parsed.courseFilter || 'todos',
+                    courseSearch: parsed.courseSearch || '',
+                    ticketMode: parsed.ticketMode === 'fechados' ? 'fechados' : 'abertos',
+                    selectedTicketId: parsed.selectedTicketId || null,
+                    currentUser: parsed.currentUser || null,
+                    courses: Array.isArray(parsed.courses) && parsed.courses.length ? parsed.courses : fallback.courses,
+                    recruitmentGuides: Array.isArray(parsed.recruitmentGuides) && parsed.recruitmentGuides.length ? parsed.recruitmentGuides : fallback.recruitmentGuides,
+                    users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : fallback.users,
+                    bannedIps: Array.isArray(parsed.bannedIps) ? parsed.bannedIps : [],
+                    tickets: Array.isArray(parsed.tickets) ? parsed.tickets : fallback.tickets
+                };
+
+                // Garante que o Editor padrão exista com credenciais exatas
+                const editorIdx = state.users.findIndex(u => u.username === 'Editor');
+                if (editorIdx === -1) {
+                    state.users.unshift({ username: 'Editor', password: '312019', kind: 'staff', rank: 'Editor', status: 'aprovado', ip: '189.10.20.1' });
+                } else {
+                    state.users[editorIdx].password = '312019';
+                    state.users[editorIdx].status = 'aprovado';
+                }
+
+                if (state.currentUser) {
+                    const fresh = state.users.find(u => u.username === state.currentUser.username);
+                    if (!fresh || fresh.status !== 'aprovado' || state.bannedIps.includes(fresh.ip)) {
+                        state.currentUser = null;
+                    } else {
+                        state.currentUser = fresh;
+                    }
+                }
+                return state;
+            } catch (_) {
+                return fallback;
+            }
+        }
+
+        let store = loadPersistedState();
+        let modalCourseRef = null;
+        let isSendingTicketMsg = false;
+
+        function commitState(skipRender = false) {
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(store));
+            } catch (_) {}
+            if (!skipRender) {
+                renderAll();
+            }
+        }
+
+        function notify(msg, tone = 'gold') {
+            const stack = document.getElementById('toast-stack');
+            const node = document.createElement('div');
+            node.className = `toast-item ${tone === 'ok' ? 'ok' : tone === 'err' ? 'err' : ''}`;
+            node.textContent = msg;
+            stack.appendChild(node);
+            setTimeout(() => node.remove(), 3200);
+        }
+
+        function generateSimulatedIp() {
+            const b = () => Math.floor(1 + Math.random() * 253);
+            return `177.${b()}.${b()}.${b()}`;
+        }
+
+        /* =========================================================
+           EMBLEMA ACP (IMAGEM + FALLBACK SVG NÍTIDO)
+        ========================================================== */
+        const EMBLEM_FALLBACK_SVG = `
+            <svg class="acp-emblem-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão ACP">
+                <defs>
+                    <linearGradient id="acpGoldGrad" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#fff0a8"/>
+                        <stop offset="50%" stop-color="#f3d266"/>
+                        <stop offset="100%" stop-color="#b88918"/>
+                    </linearGradient>
+                </defs>
+                <polygon points="60,6 108,24 102,78 60,114 18,78 12,24" fill="#0d0d11" stroke="url(#acpGoldGrad)" stroke-width="4"/>
+                <polygon points="60,13 100,28 95,74 60,105 25,74 20,28" fill="none" stroke="rgba(243,210,102,0.45)" stroke-width="1.5"/>
+                <path d="M36,48 C40,30 56,22 74,26 C81,28 86,33 88,38 L77,41 L86,46 C81,52 72,55 62,54 L46,56 Z" fill="url(#acpGoldGrad)"/>
+                <circle cx="67" cy="35" r="2.6" fill="#070709"/>
+                <rect x="20" y="55" width="80" height="22" rx="4" fill="#14141a" stroke="url(#acpGoldGrad)" stroke-width="2.5"/>
+                <text x="60" y="70" text-anchor="middle" fill="#f3d266" font-family="Georgia, serif" font-size="14" font-weight="bold" letter-spacing="3">ACP</text>
+                <text x="60" y="90" text-anchor="middle" fill="#f8fafc" font-family="system-ui, sans-serif" font-size="6.5" font-weight="700" letter-spacing="1.2">DISCIPLINA • PREPARO</text>
+            </svg>
+        `;
+
+        function mountEmblems() {
+            document.querySelectorAll('[data-emblem]').forEach(box => {
+                if (box.dataset.mounted) return;
+                box.dataset.mounted = '1';
+                box.innerHTML = `<img src="image_69801b.jpg" alt="Brasão ACP" class="acp-emblem-img">${EMBLEM_FALLBACK_SVG}`;
+                const img = box.querySelector('img');
+                const svg = box.querySelector('svg');
+                svg.style.display = 'none';
+                img.addEventListener('error', () => {
+                    img.style.display = 'none';
+                    svg.style.display = 'block';
+                });
+            });
+        }
+
+        /* =========================================================
+           NAVEGAÇÃO & PERMISSÕES
+        ========================================================== */
+        function getNavTabs() {
+            const user = store.currentUser;
+            const perms = getPermissionsForUser(user);
+
+            if (user && user.rank === 'Recrutador') {
+                return [
+                    { id: 'inicio', label: 'Início' },
+                    { id: 'recrutamento', label: 'Recrutamento' }
+                ];
+            }
+
+            const tabs = [{ id: 'inicio', label: 'Início' }];
+            if (perms.viewCourses) tabs.push({ id: 'cursos', label: 'Cursos' });
+            if (perms.viewRecruitment) tabs.push({ id: 'recrutamento', label: 'Recrutamento' });
+            tabs.push({ id: 'carreira', label: 'Carreira' });
+            tabs.push({ id: 'hierarquia', label: 'Hierarquia' });
+            tabs.push({ id: 'tickets', label: 'Tickets' });
+            if (perms.createItem) tabs.push({ id: 'criar-curso', label: 'Criar Curso' });
+            if (perms.openManage) {
+                const pendingCount = perms.approve ? store.users.filter(u => u.status === 'pendente').length : 0;
+                tabs.push({ id: 'gerenciar', label: 'Gerenciar', pending: pendingCount });
+            }
+            return tabs;
+        }
+
+        function canAccessSection(sectionId) {
+            const user = store.currentUser;
+            const perms = getPermissionsForUser(user);
+
+            if (sectionId === 'inicio' || sectionId === 'carreira' || sectionId === 'hierarquia' || sectionId === 'tickets') {
+                if (user && user.rank === 'Recrutador' && sectionId !== 'inicio') {
+                    return false;
+                }
+                return true;
+            }
+            if (sectionId === 'cursos') return perms.viewCourses;
+            if (sectionId === 'recrutamento') return perms.viewRecruitment;
+            if (sectionId === 'criar-curso') return perms.createItem;
+            if (sectionId === 'gerenciar') return perms.openManage;
+            return false;
+        }
+
+        function navigate(sectionId) {
+            if (!canAccessSection(sectionId)) {
+                notify('Acesso não permitido para o seu cargo atual.', 'err');
+                return;
+            }
+            store.activeSection = sectionId;
+            closeMobileDrawer();
+            commitState(false);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderNavAndAuth() {
+            const tabs = getNavTabs();
+            if (!canAccessSection(store.activeSection)) {
+                store.activeSection = store.currentUser && store.currentUser.rank === 'Recrutador' ? 'recrutamento' : 'inicio';
+            }
+
+            const renderTabMarkup = (t, isMobile) => `
+                <button type="button" class="nav-tab-btn ${store.activeSection === t.id ? 'active' : ''}" onclick="navigate('${t.id}')">
+                    <span>${t.label}</span>
+                    ${t.pending > 0 ? `<span class="${isMobile ? 'badge' : 'nav-pending-pill'}">${t.pending}</span>` : ''}
+                </button>
+            `;
+
+            document.getElementById('desktop-nav').innerHTML = tabs.map(t => renderTabMarkup(t, false)).join('');
+            document.getElementById('mobile-nav').innerHTML = tabs.map(t => renderTabMarkup(t, true)).join('');
+
+            const u = store.currentUser;
+            const authMarkup = u
+                ? `
+                    <div class="session-chip">
+                        <div class="session-meta">
+                            <div class="session-login">${escapeHtml(u.username)}</div>
+                            <div class="session-rank">${escapeHtml(u.rank || 'Aluno')}</div>
+                        </div>
+                        <button type="button" class="btn-exit" onclick="logoutUser()">Sair</button>
+                    </div>
+                `
+                : `<button type="button" class="btn-gold" onclick="openAuthModal('login')">Entrar / Cadastrar</button>`;
+
+            document.getElementById('desktop-auth').innerHTML = authMarkup;
+            document.getElementById('mobile-auth').innerHTML = authMarkup;
+
+            const heroCta = document.getElementById('hero-cta');
+            if (u && u.rank === 'Recrutador') {
+                heroCta.innerHTML = `<button type="button" class="btn-gold" onclick="navigate('recrutamento')">Ir para Recrutamento</button>`;
+            } else {
+                heroCta.innerHTML = `
+                    <button type="button" class="btn-gold" onclick="navigate('cursos')">Explorar Cursos</button>
+                    <button type="button" class="btn-ghost" onclick="navigate('carreira')">Plano de Carreira</button>
+                    ${u ? '' : `<button type="button" class="btn-ghost" onclick="openAuthModal('login')">Login / Cadastro</button>`}
+                `;
+            }
+
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+            const currentSec = document.getElementById(`section-${store.activeSection}`);
+            if (currentSec) currentSec.classList.remove('hidden');
+        }
+
+        function closeMobileDrawer() {
+            document.getElementById('mobile-drawer').classList.remove('open');
+            document.getElementById('burger-open-icon').classList.remove('hidden');
+            document.getElementById('burger-close-icon').classList.add('hidden');
+        }
+
+        document.getElementById('burger-btn').addEventListener('click', () => {
+            const drawer = document.getElementById('mobile-drawer');
+            const open = drawer.classList.toggle('open');
+            document.getElementById('burger-open-icon').classList.toggle('hidden', open);
+            document.getElementById('burger-close-icon').classList.toggle('hidden', !open);
+        });
+
+        /* =========================================================
+           AUTENTICAÇÃO (LOGIN & CADASTRO)
+        ========================================================== */
+        function openAuthModal(mode = 'login') {
+            setAuthMode(mode);
+            document.getElementById('auth-modal').classList.add('open');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.remove('open');
+        }
+
+        function setAuthMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('login-form').classList.toggle('hidden', !isLogin);
+            document.getElementById('register-form').classList.toggle('hidden', isLogin);
+            document.getElementById('switch-login-btn').classList.toggle('active', isLogin);
+            document.getElementById('switch-register-btn').classList.toggle('active', !isLogin);
+        }
+
+        function syncRegisterNotice() {
+            const kind = document.getElementById('reg-kind').value;
+            document.getElementById('reg-staff-note').classList.toggle('hidden', kind !== 'staff');
+        }
+
+        document.getElementById('login-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const loginVal = document.getElementById('login-user').value.trim();
+            const passVal = document.getElementById('login-pass').value;
+
+            const found = store.users.find(
+                u => u.username.toLowerCase() === loginVal.toLowerCase() && u.password === passVal
+            );
+
+            if (!found) {
+                notify('Login ou senha incorretos.', 'err');
+                return;
+            }
+            if (store.bannedIps.includes(found.ip)) {
+                notify(`Acesso bloqueado: IP ${found.ip} está banido.`, 'err');
+                return;
+            }
+            if (found.status === 'pendente') {
+                notify('Seu cadastro de Recrutador ainda está pendente de aprovação.', 'err');
+                return;
+            }
+
+            store.currentUser = found;
+            store.activeSection = found.rank === 'Recrutador' ? 'recrutamento' : store.activeSection;
+            closeAuthModal();
+            notify(`Bem-vindo, ${found.username} (${found.rank || 'Aluno'})!`, 'ok');
+            commitState(false);
+        });
+
+        document.getElementById('register-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const username = document.getElementById('reg-user').value.trim();
+            const password = document.getElementById('reg-pass').value;
+            const kind = document.getElementById('reg-kind').value;
+
+            if (!username || !password) return;
+            if (store.users.some(u => u.username.toLowerCase() === username.toLowerCase())) {
+                notify('Já existe um usuário com esse login.', 'err');
+                return;
+            }
+
+            const ip = generateSimulatedIp();
+            if (store.bannedIps.includes(ip)) {
+                notify('Este IP encontra-se banido.', 'err');
+                return;
+            }
+
+            const isStaff = kind === 'staff';
+            const userObj = {
+                username,
+                password,
+                kind: isStaff ? 'staff' : 'aluno',
+                rank: isStaff ? 'Recrutador' : 'Aluno',
+                status: isStaff ? 'pendente' : 'aprovado',
+                ip
+            };
+
+            store.users.push(userObj);
+            if (!isStaff) {
+                store.currentUser = userObj;
+                notify('Cadastro de Aluno concluído!', 'ok');
+            } else {
+                notify('Cadastro enviado como Recrutador (status: pendente).', 'gold');
+            }
+
+            e.target.reset();
+            syncRegisterNotice();
+            closeAuthModal();
+            commitState(false);
+        });
+
+        function logoutUser() {
+            store.currentUser = null;
+            store.activeSection = 'inicio';
+            notify('Sessão encerrada.');
+            commitState(false);
+        }
+
+        /* =========================================================
+           CURSOS, RECRUTAMENTO & CRIAR CURSO
+        ========================================================== */
+        function categoryName(cat) {
+            if (cat === 'base') return 'Formação Base';
+            if (cat === 'tatico') return 'Táticos';
+            return 'Ações';
+        }
+
+        function renderCourses() {
+            const grid = document.getElementById('courses-grid');
+            const filtered = store.courses.filter(c => {
+                const okCat = store.courseFilter === 'todos' || c.category === store.courseFilter;
+                const q = store.courseSearch.toLowerCase().trim();
+                const okQ = !q || c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.level.toLowerCase().includes(q);
+                return okCat && okQ;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="surface-card" style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Nenhum curso encontrado.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => `
+                <button type="button" class="surface-card surface-card-hover course-item-card" onclick="openCourseDetails('${c.id}')">
+                    <div>
+                        <div class="course-meta-top">
+                            <span class="badge">${categoryName(c.category)}</span>
+                            <span style="font-size:11px; color:var(--text-dim); font-weight:600;">${escapeHtml(c.level)}</span>
+                        </div>
+                        <div class="course-name">${escapeHtml(c.name)}</div>
+                        <p class="course-snippet">${escapeHtml(c.desc)}</p>
+                    </div>
+                    <div class="course-footer-link">
+                        <span>${c.slideUrl ? 'Abrir curso e slide' : 'Ver detalhes do curso'}</span>
+                        <span>→</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        document.querySelectorAll('#course-filter-pills .filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                store.courseFilter = btn.dataset.cat;
+                document.querySelectorAll('#course-filter-pills .filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+                commitState(true);
+                renderCourses();
+            });
+        });
+
+        document.getElementById('course-search-input').addEventListener('input', e => {
+            store.courseSearch = e.target.value;
+            commitState(true);
+            renderCourses();
+        });
+
+        function openCourseDetails(courseId) {
+            const course = store.courses.find(c => c.id === courseId);
+            if (!course) return;
+            modalCourseRef = course;
+
+            const perms = getPermissionsForUser(store.currentUser);
+            document.getElementById('cmodal-badge').textContent = categoryName(course.category);
+            document.getElementById('cmodal-title').textContent = course.name;
+            document.getElementById('cmodal-level').textContent = course.level;
+            document.getElementById('cmodal-desc').textContent = course.desc;
+
+            const slideWrap = document.getElementById('cmodal-slide-wrap');
+            const noSlide = document.getElementById('cmodal-no-slide');
+            const linkEl = document.getElementById('cmodal-slide-link');
+
+            if (course.slideUrl && (perms.openSlides || !store.currentUser)) {
+                slideWrap.classList.remove('hidden');
+                noSlide.classList.add('hidden');
+                linkEl.href = course.slideUrl;
+            } else {
+                slideWrap.classList.add('hidden');
+                noSlide.classList.remove('hidden');
+                noSlide.textContent = course.slideUrl
+                    ? 'Apenas Instrutores e Comando possuem acesso direto ao slide do curso.'
+                    : 'Slide ainda não vinculado a este curso.';
+            }
+
+            document.getElementById('course-modal').classList.add('open');
+        }
+
+        function closeCourseModal() {
+            document.getElementById('course-modal').classList.remove('open');
+        }
+
+        function openTicketForSelectedCourse() {
+            const title = modalCourseRef ? modalCourseRef.name : 'Curso ACP';
+            closeCourseModal();
+            store.activeSection = 'tickets';
+            document.getElementById('new-ticket-subject').value = 'Dúvida sobre Curso';
+            openTicket(`Interesse no curso: ${title}`);
+        }
+
+        function renderRecruitment() {
+            const box = document.getElementById('recruitment-list');
+            if (!store.recruitmentGuides.length) {
+                box.innerHTML = `<div class="surface-card" style="text-align:center; color:var(--text-muted);">Nenhum guia de recrutamento cadastrado ainda.</div>`;
+                return;
+            }
+            box.innerHTML = store.recruitmentGuides.map(g => `
+                <div class="surface-card">
+                    <span class="badge" style="margin-bottom:8px;">Recrutamento Oficial</span>
+                    <div class="course-name">${escapeHtml(g.title)}</div>
+                    <p style="font-size:13px; color:var(--text-muted); white-space:pre-line; margin-top:8px;">${escapeHtml(g.desc)}</p>
+                </div>
+            `).join('');
+        }
+
+        function syncCreateFormKind() {
+            const isRec = document.getElementById('item-kind').value === 'recrutamento';
+            document.getElementById('course-only-fields').classList.toggle('hidden', isRec);
+            document.getElementById('slide-url-group').classList.toggle('hidden', isRec);
+            document.getElementById('item-desc-label').textContent = isRec ? 'Perguntas e Orientações do Recrutamento' : 'Ementa / Descrição';
+        }
+
+        document.getElementById('create-item-form').addEventListener('submit', e => {
+            e.preventDefault();
+            const perms = getPermissionsForUser(store.currentUser);
+            if (!perms.createItem) {
+                notify('Apenas Editor e Comando podem criar cursos ou guias.', 'err');
+                return;
+            }
+
+            const kind = document.getElementById('item-kind').value;
+            const title = document.getElementById('item-title').value.trim();
+            const desc = document.getElementById('item-desc').value.trim();
+            if (!title || !desc) return;
+
+            if (kind === 'recrutamento') {
+                store.recruitmentGuides.unshift({
+                    id: 'rg-' + Date.now(),
+                    title,
+                    desc
+                });
+                e.target.reset();
+                syncCreateFormKind();
+                store.activeSection = 'recrutamento';
+                notify(`Guia "${title}" publicado!`, 'ok');
+                commitState(false);
+                return;
+            }
+
+            store.courses.unshift({
+                id: 'c-' + Date.now(),
+                name: title,
+                category: document.getElementById('item-category').value,
+                level: document.getElementById('item-level').value.trim() || 'Oficial ACP',
+                slideUrl: document.getElementById('item-slide').value.trim(),
+                desc
+            });
+
+            e.target.reset();
+            syncCreateFormKind();
+            store.activeSection = 'cursos';
+            notify(`Curso "${title}" criado com sucesso!`, 'ok');
+            commitState(false);
+        });
+
+        /* =========================================================
+           CARREIRA & HIERARQUIA
+        ========================================================== */
+        function renderCareer() {
+            document.getElementById('career-steps-list').innerHTML = CAREER_ROADMAP.map((step, i) => `
+                <div class="surface-card career-step">
+                    <div class="career-step-head">
+                        <span class="career-step-title">${escapeHtml(step.from)} → ${escapeHtml(step.to)}</span>
+                        <span class="badge">Etapa ${i + 1}</span>
+                    </div>
+                    <ul class="career-req-list">
+                        ${step.reqs.map(r => `<li>${escapeHtml(r)}</li>`).join('')}
+                    </ul>
+                </div>
+            `).join('');
+
+            const select = document.getElementById('sim-target-select');
+            const prevIdx = select.value ? parseInt(select.value, 10) : 0;
+            select.innerHTML = CAREER_ROADMAP.map((s, i) => `<option value="${i}">${escapeHtml(s.from)} → ${escapeHtml(s.to)}</option>`).join('');
+            select.value = String(Math.min(Math.max(prevIdx, 0), CAREER_ROADMAP.length - 1));
+            select.onchange = renderSimulatorChecklist;
+            renderSimulatorChecklist();
+        }
+
+        function renderSimulatorChecklist() {
+            const idx = parseInt(document.getElementById('sim-target-select').value, 10) || 0;
+            const step = CAREER_ROADMAP[idx] || CAREER_ROADMAP[0];
+            const box = document.getElementById('sim-checks-box');
+            box.innerHTML = step.reqs.map((req, idxReq) => `
+                <label class="sim-row">
+                    <input type="checkbox" class="sim-req-input" data-req="${idxReq}" onchange="evaluateSimulator()">
+                    <span>${escapeHtml(req)}</span>
+                </label>
+            `).join('');
+            evaluateSimulator();
+        }
+
+        function evaluateSimulator() {
+            const boxes = [...document.querySelectorAll('.sim-req-input')];
+            const checked = boxes.filter(b => b.checked).length;
+            const verdict = document.getElementById('sim-verdict-box');
+            if (boxes.length > 0 && checked === boxes.length) {
+                verdict.className = 'sim-verdict ready';
+                verdict.textContent = 'Apto: todos os requisitos desta etapa foram marcados.';
+            } else {
+                verdict.className = 'sim-verdict pending';
+                verdict.textContent = `Requisitos marcados: ${checked} de ${boxes.length}.`;
+            }
+        }
+
+        function renderHierarchy() {
+            const box = document.getElementById('hierarchy-list');
+            box.innerHTML = RANKS_ORDER.map(rank => {
+                const members = store.users.filter(u => u.status === 'aprovado' && u.kind === 'staff' && u.rank === rank);
+                return `
+                    <div class="surface-card">
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--border-subtle);">
+                            <strong class="career-step-title" style="text-transform:uppercase;">${escapeHtml(rank)}</strong>
+                            <span class="badge">${members.length}</span>
+                        </div>
+                        <div class="hierarchy-chips">
+                            ${members.length
+                                ? members.map(m => `<span class="login-tag">${escapeHtml(m.username)}</span>`).join('')
+                                : `<span style="font-size:12px; color:var(--text-dim); font-style:italic;">Nenhum integrante neste cargo no momento.</span>`}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* =========================================================
+           TICKETS COM TRIAGEM IA & FECHAMENTO REAL DEFINITIVO
+        ========================================================== */
+        function setTicketMode(mode) {
+            store.ticketMode = mode === 'fechados' ? 'fechados' : 'abertos';
+            const list = store.tickets.filter(t => store.ticketMode === 'fechados' ? t.status === 'fechado' : t.status !== 'fechado');
+            if (!list.some(t => t.id === store.selectedTicketId)) {
+                store.selectedTicketId = list[0] ? list[0].id : null;
+            }
+            commitState(false);
+        }
+
+        function openTicket(prefillNote = '') {
+            const subject = document.getElementById('new-ticket-subject').value;
+            const id = 'TK-' + Math.floor(1000 + Math.random() * 9000);
+            const author = store.currentUser ? store.currentUser.username : 'Visitante';
+
+            const ticket = {
+                id,
+                author,
+                subject,
+                status: 'triagem_ia',
+                closedAt: null,
+                closedBy: null,
+                messages: [
+                    {
+                        sender: 'ai',
+                        text: `Olá, ${author}! Sou a IA da ACP (${subject}). Para iniciar, me informe seu Nome, ID, patente e o motivo do ticket.`
+                    }
+                ]
+            };
+
+            if (prefillNote) {
+                ticket.messages.push({ sender: 'ai', text: prefillNote });
+            }
+
+            store.tickets.unshift(ticket);
+            store.ticketMode = 'abertos';
+            store.selectedTicketId = id;
+            notify(`Ticket ${id} aberto.`, 'ok');
+            commitState(false);
+        }
+
+        function selectTicketItem(ticketId) {
+            store.selectedTicketId = ticketId;
+            commitState(false);
+        }
+
+        function closeTicketById(ticketId) {
+            if (!ticketId) return;
+            const ticket = store.tickets.find(t => t.id === ticketId);
+            if (!ticket) return;
+            if (ticket.status === 'fechado') {
+                notify(`Ticket ${ticket.id} já está fechado.`);
+                return;
+            }
+
+            const perms = getPermissionsForUser(store.currentUser);
+            const isOwner = store.currentUser && store.currentUser.username === ticket.author;
+            if (!perms.attendTicket && !isOwner && store.currentUser) {
+                notify('Você não tem permissão para fechar este ticket.', 'err');
+                return;
+            }
+
+            const actor = store.currentUser ? store.currentUser.username : 'Usuário';
+            ticket.status = 'fechado';
+            ticket.closedAt = new Date().toLocaleString('pt-BR');
+            ticket.closedBy = actor;
+            ticket.messages.push({
+                sender: 'ai',
+                text: `Ticket encerrado e fechado por ${actor} em ${ticket.closedAt}.`
+            });
+
+            const remainingOpen = store.tickets.filter(t => t.status !== 'fechado');
+            if (store.ticketMode === 'abertos') {
+                store.selectedTicketId = remainingOpen[0] ? remainingOpen[0].id : null;
+            }
+
+            notify(`Ticket ${ticket.id} fechado definitivamente.`, 'ok');
+            commitState(false);
+        }
+
+        function buildContextualAiReply(ticket, text) {
+            const lower = text.toLowerCase();
+
+            const wantsClose = /\b(fecha|fechar|encerra|encerrar|pode fechar|cancelar ticket)\b/.test(lower);
+            const wantsHuman = /\b(atendente|humano|pessoa|comando|instrutor|responsavel|responsável|chamar alguem|chamar alguém)\b/.test(lower);
+            const hasId = /\b(id|passaporte)\s*[:#-]?\s*\d+|\b\d{3,6}\b/.test(lower);
+
+            if (wantsClose) {
+                return {
+                    text: 'Entendido! Estou encerrando e fechando este ticket agora mesmo conforme solicitado.',
+                    close: true,
+                    handoff: false
+                };
+            }
+
+            if (wantsHuman) {
+                return {
+                    text: `Certo! Registrei sua solicitação em "${ticket.subject}" e encaminhei o ticket para um atendente real da ACP.`,
+                    close: false,
+                    handoff: true
+                };
+            }
+
+            if (hasId) {
+                return {
+                    text: `Anotei os dados informados (${text}). Deseja que eu já passe para um atendente real ou quer adicionar mais algum detalhe?`,
+                    close: false,
+                    handoff: false
+                };
+            }
+
+            return {
+                text: `Entendi o que você disse sobre "${text}". Para agilizar seu atendimento em ${ticket.subject}, pode me informar seu Nome, ID e patente (ou dizer "atendente" para chamar um humano)?`,
+                close: false,
+                handoff: false
+            };
+        }
+
+        async function requestTicketAiResponse(ticket, userText) {
+            const localFallback = buildContextualAiReply(ticket, userText);
+            if (!GEMINI_API_KEY) return localFallback;
+
+            const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+            const systemInstruction = [
+                'Você é a IA de triagem da ACP (Academia de Polícia da Polícia Militar de Dallas RP).',
+                'Responda em português de forma direta, natural e adequada ao contexto da mensagem do usuário.',
+                'Se o usuário pedir para fechar ou encerrar o ticket, confirme e adicione [CLOSE] no fim.',
+                'Se o usuário pedir atendente humano ou já tiver passado informações completas, confirme e adicione [HANDOFF] no fim.'
+            ].join(' ');
+
+            const contents = ticket.messages.map(m => ({
+                role: m.sender === 'user' ? 'user' : 'model',
+                parts: [{ text: m.text }]
+            }));
+            contents.push({ role: 'user', parts: [{ text: userText }] });
+
+            try {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        systemInstruction: { parts: [{ text: systemInstruction }] },
+                        contents
+                    })
+                });
+                if (!res.ok) return localFallback;
+                const data = await res.json();
+                const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+                if (!raw.trim()) return localFallback;
+
+                return {
+                    text: raw.replace('[CLOSE]', '').replace('[HANDOFF]', '').trim() || localFallback.text,
+                    close: raw.includes('[CLOSE]'),
+                    handoff: raw.includes('[HANDOFF]')
+                };
+            } catch (_) {
+                return localFallback;
+            }
+        }
+
+        document.getElementById('chat-send-form').addEventListener('submit', async e => {
+            e.preventDefault();
+            if (isSendingTicketMsg) return;
+
+            const ticket = store.tickets.find(t => t.id === store.selectedTicketId);
+            const input = document.getElementById('chat-message-input');
+            const text = input.value.trim();
+
+            if (!ticket) {
+                notify('Selecione ou abra um ticket primeiro.', 'err');
+                return;
+            }
+            if (ticket.status === 'fechado') {
+                notify('Este ticket está fechado. Não é possível enviar mensagens.', 'err');
+                renderTickets();
+                return;
+            }
+            if (!text) return;
+
+            input.value = '';
+            const perms = getPermissionsForUser(store.currentUser);
+
+            if (perms.attendTicket && ticket.status === 'aguardando') {
+                ticket.messages.push({
+                    sender: 'human',
+                    author: store.currentUser.username,
+                    text
+                });
+                commitState(false);
+                return;
+            }
+
+            ticket.messages.push({ sender: 'user', text });
+            isSendingTicketMsg = true;
+            commitState(false);
+
+            const aiResult = await requestTicketAiResponse(ticket, text);
+            isSendingTicketMsg = false;
+
+            const freshTicket = store.tickets.find(t => t.id === ticket.id);
+            if (!freshTicket || freshTicket.status === 'fechado') {
+                renderTickets();
+                return;
+            }
+
+            freshTicket.messages.push({ sender: 'ai', text: aiResult.text });
+
+            if (aiResult.close) {
+                freshTicket.status = 'fechado';
+                freshTicket.closedAt = new Date().toLocaleString('pt-BR');
+                freshTicket.closedBy = 'IA ACP';
+                if (store.ticketMode === 'abertos') {
+                    const nextOpen = store.tickets.find(t => t.status !== 'fechado');
+                    store.selectedTicketId = nextOpen ? nextOpen.id : null;
+                }
+                notify(`Ticket ${freshTicket.id} fechado.`, 'ok');
+            } else if (aiResult.handoff) {
+                freshTicket.status = 'aguardando';
+                notify(`Ticket ${freshTicket.id} encaminhado para atendente humano.`, 'ok');
+            }
+
+            commitState(false);
+        });
+
+        function renderTickets() {
+            const isClosedView = store.ticketMode === 'fechados';
+            document.getElementById('mode-abertos').classList.toggle('active', !isClosedView);
+            document.getElementById('mode-fechados').classList.toggle('active', isClosedView);
+            document.getElementById('tickets-sidebar-label').textContent = isClosedView ? 'Tickets Fechados' : 'Tickets Abertos';
+
+            const visibleTickets = store.tickets.filter(t => isClosedView ? t.status === 'fechado' : t.status !== 'fechado');
+            if (store.selectedTicketId && !visibleTickets.some(t => t.id === store.selectedTicketId)) {
+                store.selectedTicketId = visibleTickets[0] ? visibleTickets[0].id : null;
+            }
+
+            const sidebar = document.getElementById('tickets-sidebar-list');
+            if (!visibleTickets.length) {
+                sidebar.innerHTML = `<div style="font-size:12px; color:var(--text-dim); text-align:center; padding:12px;">${isClosedView ? 'Nenhum ticket fechado.' : 'Nenhum ticket aberto.'}</div>`;
+            } else {
+                sidebar.innerHTML = visibleTickets.map(t => {
+                    const stBadge = t.status === 'triagem_ia'
+                        ? `<span class="badge badge-info">Triagem IA</span>`
+                        : t.status === 'aguardando'
+                            ? `<span class="badge badge-warning">Atendente</span>`
+                            : `<span class="badge badge-danger">Fechado</span>`;
+                    return `
+                        <button type="button" class="ticket-card-btn ${t.id === store.selectedTicketId ? 'selected' : ''} ${t.status === 'fechado' ? 'closed-item' : ''}" onclick="selectTicketItem('${t.id}')">
+                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:3px;">
+                                <strong style="font-size:12px;">${escapeHtml(t.id)} • ${escapeHtml(t.author)}</strong>
+                                ${stBadge}
+                            </div>
+                            <div style="font-size:12px; color:var(--text-muted);">${escapeHtml(t.subject)}</div>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const active = store.tickets.find(t => t.id === store.selectedTicketId) || null;
+            const titleEl = document.getElementById('active-ticket-title');
+            const metaEl = document.getElementById('active-ticket-meta');
+            const badgeEl = document.getElementById('active-ticket-badge');
+            const closeBtn = document.getElementById('close-ticket-btn');
+            const logEl = document.getElementById('chat-messages-area');
+            const formEl = document.getElementById('chat-send-form');
+            const inputEl = document.getElementById('chat-message-input');
+            const submitEl = document.getElementById('chat-send-submit');
+            const closedNoticeEl = document.getElementById('ticket-is-closed-box');
+
+            if (!active) {
+                titleEl.textContent = isClosedView ? 'Nenhum ticket fechado selecionado' : 'Nenhum ticket aberto';
+                metaEl.textContent = isClosedView ? 'Selecione um ticket fechado ao lado' : 'Clique em "Novo Ticket" para iniciar';
+                badgeEl.classList.add('hidden');
+                closeBtn.classList.add('hidden');
+                formEl.classList.add('hidden');
+                inputEl.disabled = true;
+                submitEl.disabled = true;
+                closedNoticeEl.classList.add('hidden');
+                logEl.innerHTML = `<div style="margin:auto; text-align:center; color:var(--text-dim); font-size:13px;">Sem conversa ativa nesta aba.</div>`;
+                return;
+            }
+
+            const isClosed = active.status === 'fechado';
+            titleEl.textContent = `${active.id} — ${active.subject}`;
+            metaEl.textContent = isClosed
+                ? `Aberto por ${active.author} • Fechado por ${active.closedBy || 'Sistema'} (${active.closedAt || ''})`
+                : `Aberto por ${active.author}`;
+
+            badgeEl.classList.remove('hidden');
+            if (active.status === 'triagem_ia') {
+                badgeEl.className = 'badge badge-info';
+                badgeEl.textContent = 'Triagem IA';
+            } else if (active.status === 'aguardando') {
+                badgeEl.className = 'badge badge-warning';
+                badgeEl.textContent = 'Aguardando Atendente';
+            } else {
+                badgeEl.className = 'badge badge-danger';
+                badgeEl.textContent = 'Fechado';
+            }
+
+            const perms = getPermissionsForUser(store.currentUser);
+            const canCloseThis = !isClosed && (perms.attendTicket || !store.currentUser || store.currentUser.username === active.author);
+
+            closeBtn.classList.toggle('hidden', !canCloseThis);
+            formEl.classList.toggle('hidden', isClosed);
+            inputEl.disabled = isClosed || isSendingTicketMsg;
+            submitEl.disabled = isClosed || isSendingTicketMsg;
+            closedNoticeEl.classList.toggle('hidden', !isClosed);
+
+            if (isClosed) {
+                closedNoticeEl.textContent = `Ticket fechado (${active.closedAt || 'encerrado'}). Mensagens bloqueadas.`;
+            }
+
+            logEl.innerHTML = active.messages.map(m => {
+                if (m.sender === 'ai') {
+                    return `<div class="bubble-line"><div class="bubble ai"><div class="bubble-author">IA Automática • ACP</div>${escapeHtml(m.text)}</div></div>`;
+                }
+                if (m.sender === 'human') {
+                    return `<div class="bubble-line"><div class="bubble human"><div class="bubble-author">Atendente • ${escapeHtml(m.author || 'Equipe')}</div>${escapeHtml(m.text)}</div></div>`;
+                }
+                return `<div class="bubble-line mine"><div class="bubble mine">${escapeHtml(m.text)}</div></div>`;
+            }).join('');
+
+            logEl.scrollTop = logEl.scrollHeight;
+        }
+
+        /* =========================================================
+           GERENCIAR (APROVAR, RECUSAR, UPAR, REBAIXAR, TIRAR CARGO, EXPULSAR, BANIR IP)
+        ========================================================== */
+        function renderManage() {
+            const perms = getPermissionsForUser(store.currentUser);
+            const pendingList = store.users.filter(u => u.status === 'pendente');
+            const pendingBox = document.getElementById('manage-pending-box');
+
+            if (!pendingList.length) {
+                pendingBox.innerHTML = `<p style="font-size:12px; color:var(--text-dim);">Nenhum cadastro pendente.</p>`;
+            } else {
+                pendingBox.innerHTML = pendingList.map(u => `
+                    <div class="list-card-row">
+                        <div>
+                            <strong style="font-size:13px;">${escapeHtml(u.username)}</strong>
+                            <div style="font-size:11px; color:var(--gold-bright);">Cargo inicial: Recrutador • IP: ${escapeHtml(u.ip)}</div>
+                        </div>
+                        <div class="row-actions">
+                            ${perms.approve ? `<button type="button" class="mini-btn mini-green" onclick="approvePendingUser('${escapeJs(u.username)}')">Aprovar</button>` : ''}
+                            ${perms.reject ? `<button type="button" class="mini-btn mini-red" onclick="rejectPendingUser('${escapeJs(u.username)}')">Recusar</button>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const membersBody = document.getElementById('manage-members-body');
+            const approvedUsers = store.users.filter(u => u.status === 'aprovado');
+
+            membersBody.innerHTML = approvedUsers.map(u => {
+                const isSelf = store.currentUser && store.currentUser.username === u.username;
+                return `
+                    <tr>
+                        <td><strong>${escapeHtml(u.username)}</strong></td>
+                        <td><span class="badge">${escapeHtml(u.rank || 'Sem Cargo')}</span></td>
+                        <td style="font-family:monospace; color:var(--text-muted);">${escapeHtml(u.ip)}</td>
+                        <td>
+                            <div class="row-actions">
+                                ${u.kind === 'staff' && perms.promote ? `<button type="button" class="mini-btn mini-green" onclick="adjustRank('${escapeJs(u.username)}', -1)">Upar</button>` : ''}
+                                ${u.kind === 'staff' && perms.demote ? `<button type="button" class="mini-btn mini-yellow" onclick="adjustRank('${escapeJs(u.username)}', 1)">Rebaixar</button>` : ''}
+                                ${u.kind === 'staff' && perms.removeRole ? `<button type="button" class="mini-btn mini-purple" onclick="clearMemberRole('${escapeJs(u.username)}')">Tirar Cargo</button>` : ''}
+                                ${perms.kick && !isSelf ? `<button type="button" class="mini-btn mini-gray" onclick="kickMember('${escapeJs(u.username)}')">Expulsar</button>` : ''}
+                                ${perms.ban && !isSelf ? `<button type="button" class="mini-btn mini-red" onclick="banMemberIp('${escapeJs(u.username)}')">Banir IP</button>` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            const bansBox = document.getElementById('manage-bans-box');
+            if (!store.bannedIps.length) {
+                bansBox.innerHTML = `<p style="font-size:12px; color:var(--text-dim);">Nenhum IP banido.</p>`;
+            } else {
+                bansBox.innerHTML = store.bannedIps.map(ip => `
+                    <div class="list-card-row">
+                        <span style="font-family:monospace; font-size:12px; color:#fca5a5;">${escapeHtml(ip)}</span>
+                        ${perms.ban ? `<button type="button" class="mini-btn mini-green" onclick="unbanIpAddress('${escapeJs(ip)}')">Desbanir</button>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            const handoffBox = document.getElementById('manage-handoff-box');
+            const waiting = store.tickets.filter(t => t.status === 'aguardando');
+            if (!waiting.length) {
+                handoffBox.innerHTML = `<p style="font-size:12px; color:var(--text-dim);">Nenhum ticket aguardando atendente.</p>`;
+            } else {
+                handoffBox.innerHTML = waiting.map(t => `
+                    <div class="list-card-row">
+                        <div>
+                            <strong style="font-size:12px;">${escapeHtml(t.id)} • ${escapeHtml(t.author)}</strong>
+                            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(t.subject)}</div>
+                        </div>
+                        <button type="button" class="btn-gold" style="padding:6px 11px; font-size:10px;" onclick="jumpToTicket('${escapeJs(t.id)}')">Atender</button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function approvePendingUser(username) {
+            if (!getPermissionsForUser(store.currentUser).approve) {
+                notify('Sem permissão para aprovar.', 'err');
+                return;
+            }
+            const user = store.users.find(u => u.username === username);
+            if (!user) return;
+            user.status = 'aprovado';
+            user.rank = 'Recrutador';
+            notify(`${username} aprovado como Recrutador!`, 'ok');
+            commitState(false);
+        }
+
+        function rejectPendingUser(username) {
+            if (!getPermissionsForUser(store.currentUser).reject) {
+                notify('Sem permissão para recusar.', 'err');
+                return;
+            }
+            store.users = store.users.filter(u => u.username !== username);
+            notify(`Cadastro de ${username} recusado.`);
+            commitState(false);
+        }
+
+        function adjustRank(username, delta) {
+            const perms = getPermissionsForUser(store.currentUser);
+            if (delta < 0 && !perms.promote) {
+                notify('Sem permissão para promover.', 'err');
+                return;
+            }
+            if (delta > 0 && !perms.demote) {
+                notify('Sem permissão para rebaixar.', 'err');
+                return;
+            }
+            const user = store.users.find(u => u.username === username);
+            if (!user) return;
+
+            const currentIdx = RANKS_ORDER.indexOf(user.rank);
+            const baseIdx = currentIdx === -1 ? RANKS_ORDER.length - 1 : currentIdx;
+            const nextIdx = baseIdx + delta;
+
+            if (nextIdx < 0 || nextIdx >= RANKS_ORDER.length) {
+                notify('Limite da cadeia de cargos atingido.', 'err');
+                return;
+            }
+
+            user.rank = RANKS_ORDER[nextIdx];
+            if (store.currentUser && store.currentUser.username === username) {
+                store.currentUser = user;
+            }
+            notify(`${username} agora possui o cargo ${user.rank}.`, 'ok');
+            commitState(false);
+        }
+
+        function clearMemberRole(username) {
+            if (!getPermissionsForUser(store.currentUser).removeRole) {
+                notify('Sem permissão para remover cargo.', 'err');
+                return;
+            }
+            const user = store.users.find(u => u.username === username);
+            if (!user) return;
+            user.rank = 'Sem Cargo';
+            if (store.currentUser && store.currentUser.username === username) {
+                store.currentUser = user;
+            }
+            notify(`Cargo removido de ${username}.`, 'gold');
+            commitState(false);
+        }
+
+        function kickMember(username) {
+            if (!getPermissionsForUser(store.currentUser).kick) {
+                notify('Sem permissão para expulsar membros.', 'err');
+                return;
+            }
+            if (store.currentUser && store.currentUser.username === username) {
+                notify('Você não pode expulsar sua própria conta ativa.', 'err');
+                return;
+            }
+            store.users = store.users.filter(u => u.username !== username);
+            notify(`${username} foi expulso do sistema.`);
+            commitState(false);
+        }
+
+        function banMemberIp(username) {
+            if (!getPermissionsForUser(store.currentUser).ban) {
+                notify('Sem permissão para banir IP.', 'err');
+                return;
+            }
+            const user = store.users.find(u => u.username === username);
+            if (!user) return;
+            if (store.currentUser && store.currentUser.username === username) {
+                notify('Você não pode banir seu próprio IP ativo.', 'err');
+                return;
+            }
+            if (!store.bannedIps.includes(user.ip)) {
+                store.bannedIps.push(user.ip);
+            }
+            store.users = store.users.filter(u => u.username !== username);
+            notify(`IP ${user.ip} (${username}) banido.`, 'err');
+            commitState(false);
+        }
+
+        function unbanIpAddress(ip) {
+            if (!getPermissionsForUser(store.currentUser).ban) {
+                notify('Sem permissão para desbanir IP.', 'err');
+                return;
+            }
+            store.bannedIps = store.bannedIps.filter(item => item !== ip);
+            notify(`IP ${ip} removido da lista de banidos.`, 'ok');
+            commitState(false);
+        }
+
+        function jumpToTicket(ticketId) {
+            store.ticketMode = 'abertos';
+            store.selectedTicketId = ticketId;
+            store.activeSection = 'tickets';
+            commitState(false);
+        }
+
+        /* =========================================================
+           UTILITÁRIOS DE SEGURANÇA DE TEXTO & RENDERIZAÇÃO GERAL
+        ========================================================== */
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJs(str) {
+            return String(str ?? '')
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'");
+        }
+
+        function renderAll() {
+            mountEmblems();
+            renderNavAndAuth();
+            renderCourses();
+            renderRecruitment();
+            renderCareer();
+            renderHierarchy();
+            renderTickets();
+            if (getPermissionsForUser(store.currentUser).openManage) {
+                renderManage();
+            }
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>
